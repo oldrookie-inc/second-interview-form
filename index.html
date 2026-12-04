@@ -6,7 +6,7 @@
 <title>二次面接アンケート・職務適性確認</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data: https://oldrookie-inc.github.io; connect-src 'none'; form-action 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https://oldrookie-inc.github.io; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 /* VOICE: 丁寧・落ち着き。受験者を急かさない事務的で親切なトーン
    IDEA: 紙の記入用紙を1ページずつめくるステップ式フォーム
@@ -100,21 +100,6 @@ button:disabled{opacity:.5;cursor:default}
 .done{text-align:center;padding:40px 20px}
 .done .mark{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:38px}
 [hidden]{display:none!important}
-#pdfbox{position:fixed;left:-10000px;top:0;width:760px;background:#fff;color:#18231d;font:15px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif}
-#pdfbox .pd-blk{background:#fff}
-.pd-hd{background:#2f7d5a;color:#fff;border-radius:12px;padding:18px 22px}.pd-hd .t{font-size:24px;font-weight:700;line-height:1.3}.pd-hd .s{font-size:13px;opacity:.85}
-.pd-hd .m{display:flex;gap:10px;margin-top:12px}.pd-hd .m div{flex:1;background:rgba(255,255,255,.15);border-radius:8px;padding:6px 12px}.pd-hd small{display:block;font-size:11px;opacity:.85}.pd-hd b{font-size:17px}
-.pd-sec{background:#eaf4ee;border-radius:10px;padding:10px 16px;font-size:18px;font-weight:700;margin-top:6px}
-.pd-card{border:1px solid #dbe6df;border-radius:12px;padding:12px 16px}
-.pd-card .q{font-weight:700;font-size:15px;line-height:1.5;margin-bottom:6px}.pd-card .n{color:#2f7d5a;margin-right:6px}
-.pd-q1{padding:8px 14px}.pd-q1 .q{font-size:14px;margin-bottom:4px}
-.pd-lik{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pd-lik span{display:flex;align-items:center;justify-content:center;min-height:34px;border:1.5px solid #dbe6df;border-radius:8px;font-size:12.5px;line-height:1.25;text-align:center;color:#5a6b61}
-.pd-lik span.on{background:#2f7d5a;border-color:#2f7d5a;color:#fff;font-weight:700}.pd-lik small{font-size:1em}
-.pd-cc{padding:0;overflow:hidden}.pd-cc .ill{position:relative;background:#fff;border-bottom:1px solid #dbe6df;text-align:center}.pd-cc .ill img{display:inline-block;height:190px;width:auto}
-.pd-cc .bd{position:absolute;top:10px;left:12px;background:#2f7d5a;color:#fff;font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
-.pd-cc .cb{padding:10px 16px 14px}.pd-cc .h{font-weight:700;font-size:16px}.pd-cc .case{background:#eaf4ee;border-radius:8px;padding:8px 12px;margin:6px 0;white-space:pre-line;font-size:14px}.pd-cc .ask{white-space:pre-line;font-size:14px;font-weight:500;margin-bottom:6px}
-.pd-ans{white-space:pre-wrap;border:1.5px solid #dbe6df;border-radius:8px;padding:8px 12px;font-size:14.5px;line-height:1.75}
-.phil{font-size:13.5px;margin-bottom:6px}.phil .case{background:#eaf4ee;border-radius:8px;padding:8px 12px;margin:0 0 6px;white-space:pre-line}
 .lik small{font-size:1em;white-space:nowrap;line-height:1.35}
 @media(max-width:600px){.lik small{font-size:11px;letter-spacing:-.05em}}
 @media(max-width:340px){.lik small{font-size:10px}}
@@ -256,13 +241,12 @@ function review(){
  +sec("SECTION 03",2,S3.map((q,i)=>`<dt>${i+1}. ${q==="__PHIL__"?"企業理念・経営理念について":q}</dt><dd>${v("s3_"+i)}</dd>`).join(""));
 }
 function text(){
- const L=["【二次面接アンケート・職務適性確認】","氏名："+(A.sei||"")+" "+(A.mei||""),"回答日時："+(A.submittedAt||new Date().toLocaleString("ja-JP")),"","■SECTION 01｜職務適性・行動特性"];
- S1.forEach((q,i)=>L.push(`【Q${i+1}】${q}\n→ ${LIK[5-A["s1_"+i]]||"未回答"}`));
+ const L=["【二次面接アンケート・職務適性確認】","氏名："+(A.sei||"")+" "+(A.mei||""),"","■SECTION 01｜職務適性・行動特性"];
+ S1.forEach((q,i)=>L.push(`${i+1}. ${q}\n　→ ${LIK[5-A["s1_"+i]]||"未回答"}`));
  L.push("","■SECTION 02｜業務上の判断力・問題解決能力");
- S2.forEach((c,i)=>L.push(`【CASE ${String(i+1).padStart(2,"0")}｜${c[0]}】\n${A["s2_"+i]||"未回答"}\n`));
+ S2.forEach((c,i)=>L.push(`CASE ${String(i+1).padStart(2,"0")}｜${c[0]}\n${A["s2_"+i]||"未回答"}\n`));
  L.push("■SECTION 03｜仕事に対する価値観・キャリア意識");
- S3.forEach((q,i)=>L.push(`【Q${i+1}】${q==="__PHIL__"?"企業理念・経営理念について":q}\n${A["s3_"+i]||"未回答"}\n`));
- L.push("【以上】");
+ S3.forEach((q,i)=>L.push(`${i+1}. ${q==="__PHIL__"?"企業理念・経営理念について":q}\n${A["s3_"+i]||"未回答"}\n`));
  return L.join("\n");
 }
 function render(){
@@ -271,72 +255,19 @@ function render(){
  document.getElementById("back").style.visibility=page?"visible":"hidden";
  document.getElementById("next").textContent=page===3?"回答を完了する":"次へ";
 }
-function doneView(){return `<div class="card done"><div class="mark">✓</div><h2>ご回答ありがとうございました</h2><p class="lead" id="dmsg"></p>
-<button type="button" id="savepdf" class="pri">回答内容を保存する</button>
-<p class="hint" id="pmsg" style="margin-top:10px" aria-live="polite"></p>
+function doneView(){return `<div class="card done"><div class="mark">✓</div><h2>ご回答ありがとうございました</h2><p class="lead" id="dmsg">回答を受け付けています…</p>
+<button type="button" id="copy" class="pri">回答内容をコピー</button>
+<p style="margin-top:12px"><button type="button" id="dl">テキストファイルで保存</button></p>
 <p class="hint" style="margin-top:16px">回答はこの端末（ブラウザ）内にのみ保存され、インターネット上には送信されません。共用端末の場合は送信後に下のボタンで消去してください。</p>
-<p><button type="button" class="link" id="copy">うまく保存できない場合：回答をテキストでコピー</button></p>
 <p><button type="button" class="link" id="wipe">この端末から回答を消去</button></p>
 <p style="margin-top:24px"><button type="button" class="link" id="again">入力画面に戻る</button></p></div>`}
 function bindDone(){
- document.getElementById("dmsg").textContent="最後に、下の「回答内容を保存する」を押して回答のPDFを保存し、このフォームが届いたLINEのトークでPDFを送信してください。送信をもって回答完了となります。";
- document.getElementById("savepdf").onclick=savePdf;
- document.getElementById("copy").onclick=async e=>{try{await navigator.clipboard.writeText(text());e.target.textContent="コピーしました。LINEのトークに貼り付けて送信してください"}catch(_){e.target.textContent="下の枠内を長押ししてコピーしてください";const x=document.createElement("textarea");x.readOnly=true;x.rows=8;x.value=text();e.target.after(x);x.focus();x.select()}};
+ const m=document.getElementById("dmsg");
+ m.textContent="最後に、下の「回答内容をコピー」を押し、このフォームが届いたLINEのトーク画面に貼り付けて送信してください。送信をもって回答完了となります。";
+ document.getElementById("copy").onclick=async e=>{try{await navigator.clipboard.writeText(text());e.target.textContent="コピーしました"}catch(_){e.target.textContent="下の枠内を長押ししてコピーしてください";const x=document.createElement("textarea");x.readOnly=true;x.rows=8;x.value=text();e.target.after(x);x.focus();x.select()}};
+ document.getElementById("dl").onclick=()=>{const b=new Blob([text()],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="second-interview-answers.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
  let w=0;document.getElementById("wipe").onclick=e=>{if(!w++){e.target.textContent="もう一度押すと消去します（元に戻せません）";return}wiped=true;try{localStorage.removeItem(KEY)}catch(_){}location.reload()};
  document.getElementById("again").onclick=()=>{sent=false;page=3;save();render()};
-}
-/* ===== PDF出力（A4縦・フォームと同じデザイン。端末内で生成し外部送信なし） ===== */
-const loadJs=src=>new Promise((ok,ng)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>ng(new Error("load "+src));document.head.append(t)});
-function pdfDoc(){
- const lk=v=>`<div class="pd-lik">${SHORT.map((l,k)=>`<span class="${v==5-k?"on":""}">${l}</span>`).join("")}</div>`;
- const an=v=>`<div class="pd-ans">${filled(v)?esc(A[v]):"（未回答）"}</div>`;
- const b=[];
- b.push(`<div class="pd-hd"><div class="t">二次面接アンケート・職務適性確認</div><div class="s">株式会社OLDROOKIE 採用選考</div><div class="m"><div><small>氏名</small><b>${esc((A.sei||"")+" "+(A.mei||""))}</b></div><div><small>回答日時</small><b>${esc(A.submittedAt||new Date().toLocaleString("ja-JP"))}</b></div></div></div>`);
- b.push(`<div class="pd-sec">SECTION 01｜職務適性・行動特性</div>`);
- S1.forEach((q,i)=>b.push(`<div class="pd-card pd-q1"><div class="q"><span class="n">${i+1}.</span>${esc(q)}</div>${lk(A["s1_"+i])}</div>`));
- b.push(`<div class="pd-sec">SECTION 02｜業務上の判断力・問題解決能力</div>`);
- S2.forEach((c,i)=>b.push(`<div class="pd-card pd-cc"><div class="ill"><span class="bd">CASE ${i+1}</span>${ILL[i]().replace(/ decoding="async"/,"")}</div><div class="cb"><div class="h">${c[0]}</div><div class="case">${c[1]}</div><div class="ask">${c[2]}</div>${an("s2_"+i)}</div></div>`));
- b.push(`<div class="pd-sec">SECTION 03｜仕事に対する価値観・キャリア意識</div>`);
- S3.forEach((q,i)=>b.push(`<div class="pd-card"><div class="q"><span class="n">${i+1}.</span>${q==="__PHIL__"?"企業理念・経営理念について":esc(q)}</div>${q==="__PHIL__"?`<div class="phil">${PHIL}</div>`:""}${an("s3_"+i)}</div>`));
- b.push(`<div class="pd-card"><div class="q">確認・同意</div><div>☑ 回答内容を確認しました　☑ 個人情報の取り扱いに同意します</div></div>`);
- return b;
-}
-async function savePdf(e){
- const btn=e.currentTarget,msg=document.getElementById("pmsg"),label=btn.textContent;
- btn.disabled=true;btn.textContent="PDFを作成しています…";msg.textContent="";
- const box=document.createElement("div");box.id="pdfbox";
- try{
-  await loadJs("lib/html2canvas-pro.min.js");await loadJs("lib/jspdf.umd.min.js");
-  box.innerHTML=pdfDoc().map(h=>`<div class="pd-blk">${h}</div>`).join("");document.body.append(box);
-  await Promise.all([...box.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
-  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
-  const M=10,W=190,H=277,GAP=2.5;let y=M,first=true;
-  const blks=[...box.children];
-  for(let k=0;k<blks.length;k++){
-   btn.textContent=`PDFを作成しています…（${Math.round(k/blks.length*100)}%）`;
-   const cv=await html2canvas(blks[k],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
-   const mmPerPx=W/cv.width;let hmm=cv.height*mmPerPx;
-   const isSec=blks[k].firstElementChild.classList.contains("pd-sec");
-   if(!first&&(y+hmm>M+H||(isSec&&y+hmm+90>M+H))){pdf.addPage();y=M}
-   if(hmm<=H){pdf.addImage(cv.toDataURL("image/jpeg",.82),"JPEG",M,y,W,hmm);y+=hmm+GAP}
-   else{ /* 1ページに収まらない長文は分割 */
-    let sy=0;const pxPage=Math.floor(H/mmPerPx);
-    while(sy<cv.height){if(y>M){pdf.addPage();y=M}const h=Math.min(pxPage,cv.height-sy),c=document.createElement("canvas");c.width=cv.width;c.height=h;c.getContext("2d").drawImage(cv,0,sy,cv.width,h,0,0,cv.width,h);pdf.addImage(c.toDataURL("image/jpeg",.82),"JPEG",M,y,W,h*mmPerPx);y+=h*mmPerPx+GAP;sy+=h}
-   }
-   first=false;
-  }
-  const n=pdf.getNumberOfPages();for(let i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(8);pdf.setTextColor(120);pdf.text(`${i} / ${n}`,105,292,{align:"center"})}
-  const name=`二次面接アンケート_${(A.sei||"")+(A.mei||"")}.pdf`,blob=pdf.output("blob");
-  const file=new File([blob],name,{type:"application/pdf"});
-  btn.textContent=label;
-  if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia("(pointer:coarse)").matches){
-   try{await navigator.share({files:[file],title:name});msg.textContent="PDFを保存・共有しました。LINEのトークでPDFを送信してください。";return}catch(err){if(err.name==="AbortError"){msg.textContent="キャンセルしました。もう一度「回答内容を保存する」を押してください。";return}}
-  }
-  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  msg.textContent="PDFを保存しました（ダウンロード／ファイルに保存されます）。LINEのトークでPDFを送信してください。保存できない場合は、LINE右下（または右上）のメニューから「ブラウザで開く」を選んでやり直してください。";
- }catch(err){
-  btn.textContent=label;msg.textContent="PDFを作成できませんでした。LINEのメニューから「ブラウザで開く」を選んでやり直すか、下の「回答をテキストでコピー」をご利用ください。";
- }finally{btn.disabled=false;box.remove()}
 }
 function check(){
  const miss=REQ[page].filter(k=>!filled(k));
