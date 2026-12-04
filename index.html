@@ -241,12 +241,13 @@ function review(){
  +sec("SECTION 03",2,S3.map((q,i)=>`<dt>${i+1}. ${q==="__PHIL__"?"企業理念・経営理念について":q}</dt><dd>${v("s3_"+i)}</dd>`).join(""));
 }
 function text(){
- const L=["【二次面接アンケート・職務適性確認】","氏名："+(A.sei||"")+" "+(A.mei||""),"","■SECTION 01｜職務適性・行動特性"];
- S1.forEach((q,i)=>L.push(`${i+1}. ${q}\n　→ ${LIK[5-A["s1_"+i]]||"未回答"}`));
+ const L=["【二次面接アンケート・職務適性確認】","氏名："+(A.sei||"")+" "+(A.mei||""),"回答日時："+(A.submittedAt||new Date().toLocaleString("ja-JP")),"","■SECTION 01｜職務適性・行動特性"];
+ S1.forEach((q,i)=>L.push(`【Q${i+1}】${q}\n→ ${LIK[5-A["s1_"+i]]||"未回答"}`));
  L.push("","■SECTION 02｜業務上の判断力・問題解決能力");
- S2.forEach((c,i)=>L.push(`CASE ${String(i+1).padStart(2,"0")}｜${c[0]}\n${A["s2_"+i]||"未回答"}\n`));
+ S2.forEach((c,i)=>L.push(`【CASE ${String(i+1).padStart(2,"0")}｜${c[0]}】\n${A["s2_"+i]||"未回答"}\n`));
  L.push("■SECTION 03｜仕事に対する価値観・キャリア意識");
- S3.forEach((q,i)=>L.push(`${i+1}. ${q==="__PHIL__"?"企業理念・経営理念について":q}\n${A["s3_"+i]||"未回答"}\n`));
+ S3.forEach((q,i)=>L.push(`【Q${i+1}】${q==="__PHIL__"?"企業理念・経営理念について":q}\n${A["s3_"+i]||"未回答"}\n`));
+ L.push("【以上】");
  return L.join("\n");
 }
 function render(){
