@@ -6,7 +6,7 @@
 <title>二次面接アンケート・職務適性確認</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https://oldrookie-inc.github.io; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <style>
 /* VOICE: 丁寧・落ち着き。受験者を急かさない事務的で親切なトーン
    IDEA: 紙の記入用紙を1ページずつめくるステップ式フォーム
@@ -165,16 +165,16 @@ const SCN=b=>`<svg class="v1" viewBox="0 0 600 200" preserveAspectRatio="xMidYMi
 const ARR=(x1,y1,x2,y2,c="arw")=>`<path class="${c}" d="M${x1} ${y1}L${x2} ${y2}" marker-end="url(#ah)"/>`;
 const DEFS=`<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ac)"/></marker></defs></svg>`;
 const ILL=[
-()=>`<img src="img/x-case01.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case02.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case03.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case04.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case05.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case06.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case07.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case08.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case09.jpg" alt="" width="1200" height="400" decoding="async">`,
-()=>`<img src="img/x-case10.jpg" alt="" width="1200" height="400" decoding="async">`,
+()=>`<img src="img/x-case01.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case02.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case03.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case04.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case05.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case06.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case07.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case08.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case09.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
+()=>`<img src="img/x-case10.jpg" alt="" width="1200" height="400" decoding="async" onerror="this.onerror=null;this.src='https://oldrookie-inc.github.io/second-interview-form/'+this.getAttribute('src')">`,
 ];
 const PAGES=["ページ1","ページ2","ページ3","ページ4"],PNAME=["職務適性","判断力","価値観","確認・完了"];
 const KEY="oldrookie-2nd-survey-v1";
