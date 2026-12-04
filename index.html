@@ -100,6 +100,9 @@ button:disabled{opacity:.5;cursor:default}
 .done{text-align:center;padding:40px 20px}
 .done .mark{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:38px}
 [hidden]{display:none!important}
+.lik small{font-size:1em;white-space:nowrap;line-height:1.35}
+@media(max-width:600px){.lik small{font-size:11px;letter-spacing:-.05em}}
+@media(max-width:340px){.lik small{font-size:10px}}
 @media(max-width:600px){
  .steps li{font-size:11px;padding:8px 2px 10px}
  .ill .v1 text{font-size:17px}.ill .v1 .tg{font-size:16px}
@@ -127,7 +130,7 @@ button:disabled{opacity:.5;cursor:default}
 </div></nav>
 <script>
 {
-const SHORT=["とても","やや","ふつう","あまり","全く"];
+const SHORT=["とても","やや","<small>どちらとも<br>いえない</small>","あまり","全く"];
 const LIK=["非常に当てはまる","やや当てはまる","どちらともいえない","あまり当てはまらない","まったく当てはまらない"];
 const S1=["分からないことがあれば、まず自分で調べる。","指示された業務以外にも、自分にできることを考えて行動する。","慣れている業務でも、確認作業を欠かさない。","自分のミスや失敗は、速やかに上司や関係者へ報告する。","細かい作業や繰り返しの作業を継続することが得意である。","複数の業務が重なると、何から取り組むべきか迷うことがある。","新しい知識や業務システムを学ぶことに抵抗がない。","業務の進捗状況を周囲に共有するようにしている。","作業の効率を上げる方法を日頃から考えている。","急な予定変更や追加業務にも柔軟に対応できる。","自分の業務に集中すると、周囲への配慮が不足することがある。","周囲からの指摘やアドバイスを、自分の成長につなげられる。","自分一人では判断できないことは、適切なタイミングで相談する。","苦手な業務は、できるだけ後回しにしてしまうことがある。","周囲のスタッフの業務状況にも関心を持つようにしている。","業務の期限を意識し、計画的に仕事を進めることができる。","一度教わった内容は、記録を残すなどして次に活かす。","忙しいときは、確認作業を省略してしまうことがある。","自分と異なる意見であっても、相手の考えを理解しようとする。","自分の担当業務について、最後まで責任を持って取り組む。"];
 const S2=[
